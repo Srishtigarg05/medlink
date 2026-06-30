@@ -1,0 +1,78 @@
+-- MedLink Medicine Sharing Platform MySQL Database Schema
+
+CREATE DATABASE IF NOT EXISTS medlink_db;
+USE medlink_db;
+
+-- 1. Users Table
+CREATE TABLE IF NOT EXISTS users (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    phone VARCHAR(20),
+    address VARCHAR(255),
+    city VARCHAR(100),
+    role VARCHAR(20) NOT NULL DEFAULT 'USER', -- ROLE_USER, ROLE_ADMIN
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- 2. Medicines Table (Listings)
+CREATE TABLE IF NOT EXISTS medicines (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    manufacturer VARCHAR(150) NOT NULL,
+    category VARCHAR(100) NOT NULL,
+    quantity INT NOT NULL,
+    expiry_date DATE NOT NULL,
+    description TEXT,
+    location VARCHAR(150) NOT NULL,
+    price DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
+    image_path VARCHAR(255),
+    status VARCHAR(30) NOT NULL DEFAULT 'PENDING', -- PENDING, APPROVED, REJECTED, EXPIRED, CLAIMED
+    batch_number VARCHAR(100),
+    manufacturing_date DATE,
+    donor_id BIGINT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (donor_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- 3. Medicine Requests Table
+CREATE TABLE IF NOT EXISTS medicine_requests (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    quantity INT NOT NULL,
+    description TEXT,
+    city VARCHAR(100) NOT NULL,
+    contact_info VARCHAR(150) NOT NULL,
+    status VARCHAR(30) NOT NULL DEFAULT 'PENDING', -- PENDING, FULFILLED, CANCELLED
+    requester_id BIGINT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (requester_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- 4. Transactions Table
+CREATE TABLE IF NOT EXISTS transactions (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    medicine_id BIGINT NOT NULL,
+    buyer_id BIGINT NOT NULL,
+    seller_id BIGINT NOT NULL,
+    quantity INT NOT NULL,
+    price DECIMAL(10, 2) NOT NULL,
+    transaction_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    status VARCHAR(30) NOT NULL DEFAULT 'COMPLETED', -- COMPLETED, CANCELLED
+    FOREIGN KEY (medicine_id) REFERENCES medicines(id) ON DELETE CASCADE,
+    FOREIGN KEY (buyer_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (seller_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- 5. Notifications Table
+CREATE TABLE IF NOT EXISTS notifications (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    message VARCHAR(255) NOT NULL,
+    is_read BOOLEAN NOT NULL DEFAULT FALSE,
+    type VARCHAR(50) NOT NULL, -- DONATION_APPROVED, REQUEST_ACCEPTED, NEW_MESSAGE, EXPIRING_SOON
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
