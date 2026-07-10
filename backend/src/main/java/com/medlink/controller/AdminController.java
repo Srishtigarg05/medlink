@@ -48,6 +48,12 @@ public class AdminController {
         return ResponseEntity.ok(userRepository.findAll());
     }
 
+    @GetMapping("/medicines")
+    @Operation(summary = "Get list of all medicine listings including pending ones")
+    public ResponseEntity<List<Medicine>> getAllMedicines() {
+        return ResponseEntity.ok(medicineService.getAllMedicines());
+    }
+
     @PutMapping("/medicines/{id}/verify")
     @Operation(summary = "Approve or reject a pending medicine listing")
     public ResponseEntity<Medicine> verifyListing(

@@ -93,6 +93,7 @@ export const notificationAPI = {
 
 export const adminAPI = {
   getUsers: () => api.get('/admin/users'),
+  getMedicines: () => api.get('/admin/medicines'),
   verifyListing: (id, status) => api.put(`/admin/medicines/${id}/verify`, null, { params: { status } }),
   deleteListing: (id) => api.delete(`/admin/medicines/${id}`),
   getStats: () => api.get('/admin/stats'),

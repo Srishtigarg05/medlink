@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { HeartHandshake, FileText, ShoppingCart, ListCollapse, BellRing, ChevronRight } from 'lucide-react';
+import { HeartHandshake, FileText, ShoppingCart, BellRing, ChevronRight } from 'lucide-react';
 import { userAPI, medicineAPI, requestAPI } from '../services/api';
 import Spinner from '../components/Spinner';
 

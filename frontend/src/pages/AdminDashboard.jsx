@@ -23,7 +23,7 @@ const AdminDashboard = ({ showToast }) => {
       const usersRes = await adminAPI.getUsers();
       setUsers(usersRes.data);
 
-      const medicinesRes = await medicineAPI.search({}); // Get all
+      const medicinesRes = await adminAPI.getMedicines(); // Get all including pending
       setAllMedicines(medicinesRes.data);
     } catch (error) {
       console.error('Error loading admin dashboard:', error);
